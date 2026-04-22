@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 36% 96%;
+  --foreground: 210 24% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 24% 12%;
+  --primary: 211 73% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 36 70% 92%;
+  --secondary-foreground: 210 24% 12%;
+  --muted: 34 33% 93%;
+  --muted-foreground: 215 16% 38%;
+  --accent: 18 91% 60%;
+  --accent-foreground: 0 0% 100%;
+  --border: 28 20% 84%;
+  --input: 28 20% 84%;
+  --ring: 211 73% 46%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+.dark {
+  --background: 210 24% 10%;
+  --foreground: 34 40% 96%;
+  --card: 214 26% 14%;
+  --card-foreground: 34 40% 96%;
+  --primary: 197 89% 58%;
+  --primary-foreground: 210 40% 8%;
+  --secondary: 214 18% 20%;
+  --secondary-foreground: 34 40% 96%;
+  --muted: 214 18% 20%;
+  --muted-foreground: 214 12% 72%;
+  --accent: 18 91% 56%;
+  --accent-foreground: 0 0% 100%;
+  --border: 214 15% 24%;
+  --input: 214 15% 24%;
+  --ring: 197 89% 58%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top, rgb(59 130 246 / 0.14), transparent 32%),
+    radial-gradient(circle at 90% 20%, rgb(249 115 22 / 0.1), transparent 25%);
+}
+
+.page-shell {
+  @apply min-h-screen bg-grid-pattern bg-grid;
+}
+
