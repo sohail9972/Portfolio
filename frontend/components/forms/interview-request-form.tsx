@@ -23,6 +23,7 @@ type Values = z.infer<typeof schema>;
 
 export function InterviewRequestForm() {
   const [status, setStatus] = useState<string>("");
+  const [error, setError] = useState<string>("");
   const {
     register,
     handleSubmit,
@@ -31,9 +32,15 @@ export function InterviewRequestForm() {
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (values: Values) => {
-    const result = await submitInterviewRequest(values);
-    setStatus(result.message);
-    reset();
+    try {
+      setError("");
+      const result = await submitInterviewRequest(values);
+      setStatus(result.message);
+      reset();
+    } catch (err) {
+      setStatus("");
+      setError(err instanceof Error ? err.message : "Unable to submit interview request right now.");
+    }
   };
 
   return (
@@ -76,7 +83,7 @@ export function InterviewRequestForm() {
         {isSubmitting ? "Submitting..." : "Request Interview"}
       </Button>
       {status && <p className="text-sm text-primary">{status}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </form>
   );
 }
-

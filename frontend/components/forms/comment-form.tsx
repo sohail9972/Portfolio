@@ -20,6 +20,7 @@ type Values = z.infer<typeof schema>;
 
 export function CommentForm() {
   const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
   const {
     register,
     handleSubmit,
@@ -28,9 +29,15 @@ export function CommentForm() {
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (values: Values) => {
-    const result = await submitRecruiterComment(values);
-    setStatus(result.message);
-    reset();
+    try {
+      setError("");
+      const result = await submitRecruiterComment(values);
+      setStatus(result.message);
+      reset();
+    } catch (err) {
+      setStatus("");
+      setError(err instanceof Error ? err.message : "Unable to send recruiter comment right now.");
+    }
   };
 
   return (
@@ -56,7 +63,7 @@ export function CommentForm() {
         {isSubmitting ? "Sending..." : "Leave Recruiter Comment"}
       </Button>
       {status && <p className="text-sm text-primary">{status}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </form>
   );
 }
-

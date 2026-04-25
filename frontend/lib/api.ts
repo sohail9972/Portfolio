@@ -3,7 +3,7 @@ export type ApiResponse = {
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"}${path}`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8001"}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
@@ -12,8 +12,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    const payload = await response.json().catch(() => ({ detail: "Request failed" }));
-    throw new Error(payload.detail || "Request failed");
+    const payload = await response
+      .json()
+      .catch(() => ({ detail: `Request failed with status ${response.status}` }));
+
+    const detail =
+      typeof payload?.detail === "string"
+        ? payload.detail
+        : typeof payload?.message === "string"
+          ? payload.message
+          : `Request failed with status ${response.status}`;
+
+    throw new Error(detail);
   }
 
   return response.json() as Promise<T>;
@@ -58,4 +68,3 @@ export async function fetchAdminDashboard(token: string) {
     }
   });
 }
-

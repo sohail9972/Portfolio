@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.auth import create_access_token, verify_admin_credentials
+from app.database import get_supabase_config_debug
 from app.deps import require_admin
 from app.schemas import AdminLoginRequest, TokenResponse
 from app.services import list_records
@@ -24,3 +25,7 @@ def admin_dashboard(_: str = Depends(require_admin)) -> dict:
         "comments": list_records("recruiter_comments"),
     }
 
+
+@router.get("/debug/supabase")
+def admin_supabase_debug(_: str = Depends(require_admin)) -> dict:
+    return get_supabase_config_debug()

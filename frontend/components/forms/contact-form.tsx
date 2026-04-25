@@ -21,6 +21,7 @@ type Values = z.infer<typeof schema>;
 
 export function ContactForm() {
   const [status, setStatus] = useState<string>("");
+  const [error, setError] = useState<string>("");
   const {
     register,
     handleSubmit,
@@ -29,9 +30,15 @@ export function ContactForm() {
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (values: Values) => {
-    const result = await submitContact(values);
-    setStatus(result.message);
-    reset();
+    try {
+      setError("");
+      const result = await submitContact(values);
+      setStatus(result.message);
+      reset();
+    } catch (err) {
+      setStatus("");
+      setError(err instanceof Error ? err.message : "Unable to send message right now.");
+    }
   };
 
   return (
@@ -62,7 +69,7 @@ export function ContactForm() {
         {isSubmitting ? "Sending..." : "Send Message"}
       </Button>
       {status && <p className="text-sm text-primary">{status}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </form>
   );
 }
-

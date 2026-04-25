@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "A modern personal portfolio designed to help recruiters evaluate experience, projects, writing, and reach out quickly.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000",
+  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8001",
   email: "sohail@example.com",
   location: "India",
   role: "Full-Stack Developer",
@@ -87,4 +87,3 @@ export const blogPosts = [
     publishedAt: "2026-03-28"
   }
 ];
-

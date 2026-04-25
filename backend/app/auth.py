@@ -10,8 +10,16 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 ALGORITHM = "HS256"
 
 
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    if not hashed_password:
+        return False
+    return pwd_context.verify(plain_password, hashed_password)
+
+
 def verify_admin_credentials(email: str, password: str) -> bool:
-    return email == settings.admin_email and password == settings.admin_password
+    if email != settings.admin_email:
+        return False
+    return verify_password(password, settings.admin_password_hash)
 
 
 def create_access_token(subject: str, expires_minutes: int = 720) -> str:

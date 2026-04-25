@@ -40,7 +40,7 @@ Add:
 - `SUPABASE_KEY=...`
 - `SUPABASE_JWT_SECRET=change-this`
 - `ADMIN_EMAIL=admin@example.com`
-- `ADMIN_PASSWORD=replace-with-strong-password`
+- `ADMIN_PASSWORD_HASH=$2b$12$replace-with-generated-bcrypt-hash`
 
 ## 5. Render settings
 
@@ -72,4 +72,3 @@ For deploy hooks, add these GitHub repository secrets:
 1. Add your custom domain in Vercel.
 2. Update `NEXT_PUBLIC_SITE_URL`.
 3. Re-deploy frontend.
-

@@ -9,10 +9,9 @@ class Settings(BaseSettings):
     supabase_key: str = ""
     supabase_jwt_secret: str = "change-me"
     admin_email: str = "admin@example.com"
-    admin_password: str = "admin123"
+    admin_password_hash: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", case_sensitive=False)
 
 
 settings = Settings()
-
